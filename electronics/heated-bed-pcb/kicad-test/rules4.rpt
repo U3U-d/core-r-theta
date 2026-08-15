@@ -1,0 +1,22 @@
+** Drc report for rules-minimal.kicad_pcb **
+** Created on 2026-08-09T10:51:08 **
+** Report includes: Errors, Warnings **
+
+** Found 1 DRC violations **
+[shorting_items]: Items shorting two nets (nets <no net> and H+)
+    Local override; error
+    @(1.5000 mm, 0.0000 mm): Segment [<no net>] of R1 on bottom_cu
+    @(0.0000 mm, 0.0000 mm): PTH pad 1 [H+] of R1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

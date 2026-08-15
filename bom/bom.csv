@@ -1,0 +1,30 @@
+Category,Part,Description,Quantity,Unit Price,Total Price,Currency,Vendor,Purchase URL,Part Number,Source,Status,Notes
+Extruder/Hotend,BIQU H2 V2S Extruder,Light-weight direct-drive extruder,1,60.27,60.27,USD,BIQU,,,Journal BOM (final),planned,
+Extruder/Hotend,Volcano Airbrush Nozzle,Improve angled printing capability,1,10.62,10.62,USD,Triangle Lab,,,Journal BOM (final),planned,
+Extruder/Hotend,MZE DLC V6 Melt Zone Extruder,Longer melt zone to improve angled printing,1,9.76,9.76,USD,Triangle Lab,,,Journal BOM (final),planned,Downplayed as optional upgrade in final BOM
+Motor,Nema 17 (x3),Axis movement (all axes except Z),3,20.72,62.15,USD,Amazon,,,Journal BOM (final),planned,Unit price derived from total
+Motor,Nema 17 (x-axis),X-axis drive,1,18.73,18.73,USD,Amazon,,,Journal BOM (final),planned,
+Electronics,24V 350W PSU,System power,1,68.99,68.99,USD,Amazon,,,Journal BOM (final),planned,
+Electronics,SKR Mini E3 V3.0,Control board,1,26.84,26.84,USD,BIGTREETECH,,,Journal BOM (final),planned,Klipper host board
+Cooling,Aquarium pump,Compressed-air cooling,1,6.66,6.66,USD,AliExpress,,,Journal BOM (final),planned,
+Frame,2040 extrusion 1000mm,Frame,1,18.78,18.78,USD,Spool3d,,,Journal BOM (final),planned,
+Frame,2020 extrusion 1000mm,Frame,1,10.84,10.84,USD,Spool3d,,,Journal BOM (final),planned,
+Frame,Aluminum 2020 corner bracket,Connect 2020 extrusions,10,1.45,14.45,USD,Spool3d,,,Journal BOM (final),planned,Unit price derived from total
+Belt/Motion,GT2-410 timing belt,Main belt differential,1,1.14,1.14,USD,AliExpress,,,Journal BOM (final),planned,
+Belt/Motion,GT2-760 timing belt,Polar axis (bed),1,1.14,1.14,USD,AliExpress,,,Journal BOM (final),planned,
+Belt/Motion,GT2-16T pulley,Belt differential drive pulley,2,0.00,0.00,USD,AliExpress,,,Journal BOM (final),planned,Free with purchase per source
+Belt/Motion,GT2-16T toothed idler,Belt differential idler,2,0.57,1.14,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Belt/Motion,GT2-16T smooth idler,Belt differential idler,4,0.29,1.14,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Belt/Motion,GT2-40T pulley,Connected to nozzle; drives tool rotation,1,2.98,2.98,USD,AliExpress,,,Journal BOM (final),planned,
+Frame,2020 T-nuts,Frame assembly,3,0.59,1.77,USD,AliExpress,,,Journal BOM (final),planned,Quantity=3 in source; likely typo for 50 (cf. M3 square nut row)
+Linear rail,MGN9 250mm rail,Y axis,1,1.14,1.14,USD,AliExpress,,,Journal BOM (final),planned,
+Linear rail,MGN12 250mm rail,Z axis,2,0.57,1.14,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Linear rail,MGN9C block,Y axis carriage,2,0.00,0.00,USD,AliExpress,,,Journal BOM (final),planned,Comes with rail per source
+Linear rail,MGN12 block,Z axis carriage,2,0.00,0.00,USD,AliExpress,,,Journal BOM (final),planned,Comes with rail per source
+Fasteners,M4 screw kit,Larger fasteners,1,6.66,6.66,USD,AliExpress,,,Journal BOM (final),planned,
+Fasteners,M3 screw kit,Smaller fasteners,1,6.66,6.66,USD,AliExpress,,,Journal BOM (final),planned,
+Fasteners,M3 square nut,Attach screws to extrusions,50,0.05,2.46,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Bearing,MR85ZZ (5x8x2.5),Belt differential bearings,4,1.19,4.75,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Bearing,6810ZZ,Polar axis bearings,2,3.05,6.10,USD,AliExpress,,,Journal BOM (final),planned,Unit price derived from total
+Shaft/Hardware,5mm rod,Support pin for theta axis,1,3.21,3.21,USD,AliExpress,,,Journal BOM (final),planned,
+Shaft/Hardware,5mm flange,Endstop for 5mm support pin,1,1.21,1.21,USD,AliExpress,,,Journal BOM (final),planned,

@@ -1,0 +1,21 @@
+Name,Purpose,Quantity,Total Cost (USD),Link,Distributor
+2040 Aluminum Extrusion 350mm,Main structural support for frame,1,12.0,https://www.aliexpress.com/item/2040-350mm,AliExpress
+2040 Aluminum Extrusion 100mm,Secondary frame support,1,5.0,https://www.aliexpress.com/item/2040-100mm,AliExpress
+2020 Aluminum Extrusion Set (150mm + 250mm),Frame cross members,2,14.0,https://www.aliexpress.com/item/2020-extrusion-kit,AliExpress
+2020 Corner Brackets,Connect frame joints,10,10.0,https://www.aliexpress.com/item/2020-corner-bracket,AliExpress
+2020 T-Nuts,Mounting hardware for frame,50,10.0,https://www.aliexpress.com/item/2020-tnuts,AliExpress
+M3 + M4 Screw Kit,General fastening,1,15.0,https://www.aliexpress.com/item/screw-kit,AliExpress
+MGN12 Linear Rail 250mm,Main motion system,2,40.0,https://www.aliexpress.com/item/mgn12,AliExpress
+MGN9 Linear Rail 250mm,Toolhead motion,1,15.0,https://www.aliexpress.com/item/mgn9,AliExpress
+NEMA 17 Stepper Motor (34mm),Axis movement,3,36.0,https://www.aliexpress.com/item/nema17,AliExpress
+NEMA 17 Lead Screw Motor (300mm),Z-axis,1,25.0,https://www.aliexpress.com/item/leadscrew,AliExpress
+GT2 Belt + Pulley Kit,Motion transfer system,1,14.0,https://www.aliexpress.com/item/gt2-kit,AliExpress
+MR85ZZ Bearings,B-axis rotation,4,6.0,https://www.aliexpress.com/item/mr85zz,AliExpress
+6810ZZ Bearing,C-axis rotating bed,2,20.0,https://www.aliexpress.com/item/6810zz,AliExpress
+Shaft + Coupling Set,Transfers rotational motion,1,8.0,https://www.aliexpress.com/item/shaft-coupler,AliExpress
+2-Conductor Slip Ring (10A),Transfers power to rotating heated bed,1,35.0,https://www.aliexpress.com/item/2-wire-slip-ring,AliExpress
+Fly E3 V2 Control Board (TMC2209),Controls motors and system,1,25.0,https://www.aliexpress.com/item/fly-e3,AliExpress
+24V 10A Power Supply,System power,1,20.0,https://www.aliexpress.com/item/24v-psu,AliExpress
+BIQU H2 V2S Extruder,Lightweight direct drive extrusion system,1,50.0,https://www.aliexpress.com/item/biqu-h2-v2s,AliExpress
+Long Nozzle,Improves angled printing capability,1,5.0,https://www.aliexpress.com/item/long-nozzle,AliExpress
+Mini Aquarium Pump,Airflow / cooling system,1,7.0,https://www.aliexpress.com/item/aquarium-pump,AliExpress

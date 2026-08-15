@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="907.09px" height="907.09px"
+     viewBox="0 0 240.0 240.0"
+     id="Heated Bed - Silkscreen">
+  <title>Heated Bed - Silkscreen</title>
+  <text x="120.0" y="132.0" font-family="monospace" font-size="3" fill="white" text-anchor="middle">H+</text>
+  <text x="183.6396103067899" y="51.36038969321133" font-family="monospace" font-size="3" fill="white" text-anchor="middle">H-</text>
+  <text x="120.0" y="108.0" font-family="monospace" font-size="2.5" fill="white" text-anchor="middle">TH (100K NTC)</text>
+  <text x="120.0" y="225.0" font-family="monospace" font-size="2" fill="white" text-anchor="middle">Core-R-Theta Heated Bed | 220mm | 24V/150W | v1.0</text>
+</svg>

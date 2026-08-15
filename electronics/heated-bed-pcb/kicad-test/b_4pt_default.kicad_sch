@@ -1,0 +1,2239 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+
+  (uuid "4d7243d3-8729-466f-9b53-39667f31156b")
+
+  (paper "A4")
+
+  (title_block
+
+    (title "Core-RTheta 220mm Heated Bed")
+
+    (date "2026-08-09")
+
+  )
+
+  (lib_symbols
+
+  (symbol "Device:R"
+  
+  
+    (pin_numbers
+  
+  
+      (hide yes)
+  
+  
+    )
+  
+  
+    (pin_names
+  
+  
+      (offset 0)
+  
+  
+    )
+  
+  
+    (exclude_from_sim no)
+  
+  
+    (in_bom yes)
+  
+  
+    (on_board yes)
+  
+  
+    (in_pos_files yes)
+  
+  
+    (duplicate_pin_numbers_are_jumpers no)
+  
+  
+    (property "Reference" "R"
+  
+  
+      (at 2.032 0 90)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Value" "R"
+  
+  
+      (at 0 0 90)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Footprint" ""
+  
+  
+      (at -1.778 0 90)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Datasheet" ""
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Description" "Resistor"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "ki_keywords" "R res resistor"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "ki_fp_filters" "R_*"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (symbol "R_0_1"
+  
+  
+      (rectangle
+  
+  
+        (start -1.016 -2.54)
+  
+  
+        (end 1.016 2.54)
+  
+  
+        (stroke
+  
+  
+          (width 0.254)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (symbol "R_1_1"
+  
+  
+      (pin passive line
+  
+  
+        (at 0 3.81 270)
+  
+  
+        (length 1.27)
+  
+  
+        (name ""
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (number "1"
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (pin passive line
+  
+  
+        (at 0 -3.81 90)
+  
+  
+        (length 1.27)
+  
+  
+        (name ""
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (number "2"
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (embedded_fonts no)
+  
+  
+  )
+
+  (symbol "Device:Thermistor_NTC"
+  
+  
+    (pin_numbers
+  
+  
+      (hide yes)
+  
+  
+    )
+  
+  
+    (pin_names
+  
+  
+      (offset 0)
+  
+  
+    )
+  
+  
+    (exclude_from_sim no)
+  
+  
+    (in_bom yes)
+  
+  
+    (on_board yes)
+  
+  
+    (in_pos_files yes)
+  
+  
+    (duplicate_pin_numbers_are_jumpers no)
+  
+  
+    (property "Reference" "TH"
+  
+  
+      (at -4.445 0 90)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Value" "Thermistor_NTC"
+  
+  
+      (at 3.175 0 90)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Footprint" ""
+  
+  
+      (at 0 1.27 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Datasheet" ""
+  
+  
+      (at 0 1.27 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "Description" "Temperature dependent resistor, negative temperature coefficient"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "ki_keywords" "thermistor NTC resistor sensor RTD"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (property "ki_fp_filters" "R_* RV_*"
+  
+  
+      (at 0 0 0)
+  
+  
+      (show_name no)
+  
+  
+      (do_not_autoplace no)
+  
+  
+      (hide yes)
+  
+  
+      (effects
+  
+  
+        (font
+  
+  
+          (size 1.27 1.27)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (symbol "Thermistor_NTC_0_1"
+  
+  
+      (arc
+  
+  
+        (start -3.175 2.413)
+  
+  
+        (mid -3.0506 2.3165)
+  
+  
+        (end -3.048 2.159)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -3.048 2.794)
+  
+  
+        (mid -2.9736 2.9736)
+  
+  
+        (end -2.794 3.048)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -2.794 3.048)
+  
+  
+        (mid -2.6144 2.9736)
+  
+  
+        (end -2.54 2.794)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -2.794 2.54)
+  
+  
+        (mid -2.9736 2.6144)
+  
+  
+        (end -3.048 2.794)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -2.794 1.905)
+  
+  
+        (mid -2.9736 1.9794)
+  
+  
+        (end -3.048 2.159)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -2.54 2.159)
+  
+  
+        (mid -2.6144 1.9794)
+  
+  
+        (end -2.794 1.905)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (arc
+  
+  
+        (start -2.159 2.794)
+  
+  
+        (mid -2.434 2.5608)
+  
+  
+        (end -2.794 2.54)
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (polyline
+  
+  
+        (pts
+  
+  
+          (xy -2.54 2.159) (xy -2.54 2.794)
+  
+  
+        )
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (polyline
+  
+  
+        (pts
+  
+  
+          (xy -2.54 -3.683) (xy -2.54 -1.397) (xy -2.794 -2.159) (xy -2.286 -2.159) (xy -2.54 -1.397) (xy -2.54 -1.651)
+  
+  
+        )
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type outline)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (polyline
+  
+  
+        (pts
+  
+  
+          (xy -1.778 2.54) (xy -1.778 1.524) (xy 1.778 -1.524) (xy 1.778 -2.54)
+  
+  
+        )
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (polyline
+  
+  
+        (pts
+  
+  
+          (xy -1.778 -1.397) (xy -1.778 -3.683) (xy -2.032 -2.921) (xy -1.524 -2.921) (xy -1.778 -3.683)
+  
+  
+          (xy -1.778 -3.429)
+  
+  
+        )
+  
+  
+        (stroke
+  
+  
+          (width 0)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type outline)
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (rectangle
+  
+  
+        (start -1.016 2.54)
+  
+  
+        (end 1.016 -2.54)
+  
+  
+        (stroke
+  
+  
+          (width 0.254)
+  
+  
+          (type default)
+  
+  
+        )
+  
+  
+        (fill
+  
+  
+          (type none)
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (symbol "Thermistor_NTC_1_1"
+  
+  
+      (pin passive line
+  
+  
+        (at 0 3.81 270)
+  
+  
+        (length 1.27)
+  
+  
+        (name ""
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (number "1"
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (pin passive line
+  
+  
+        (at 0 -3.81 90)
+  
+  
+        (length 1.27)
+  
+  
+        (name ""
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (number "2"
+  
+  
+          (effects
+  
+  
+            (font
+  
+  
+              (size 1.27 1.27)
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+    )
+  
+  
+    (embedded_fonts no)
+  
+  
+  )
+
+  (symbol "Connector:Screw_Terminal_01x04"
+  
+  
+      (pin_names
+  
+  
+        (offset 1.016)
+  
+  
+        (hide yes)
+  
+  
+      )
+  
+  
+      (exclude_from_sim no)
+  
+  
+      (in_bom yes)
+  
+  
+      (on_board yes)
+  
+  
+      (in_pos_files yes)
+  
+  
+      (duplicate_pin_numbers_are_jumpers no)
+  
+  
+      (property "Reference" "J"
+  
+  
+        (at 0 5.08 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "Value" "Screw_Terminal_01x04"
+  
+  
+        (at 0 -7.62 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "Footprint" ""
+  
+  
+        (at 0 0 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (hide yes)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "Datasheet" ""
+  
+  
+        (at 0 0 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (hide yes)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+  
+  
+        (at 0 0 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (hide yes)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "ki_keywords" "screw terminal"
+  
+  
+        (at 0 0 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (hide yes)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (property "ki_fp_filters" "TerminalBlock*:*"
+  
+  
+        (at 0 0 0)
+  
+  
+        (show_name no)
+  
+  
+        (do_not_autoplace no)
+  
+  
+        (hide yes)
+  
+  
+        (effects
+  
+  
+          (font
+  
+  
+            (size 1.27 1.27)
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (symbol "Screw_Terminal_01x04_1_1"
+  
+  
+        (rectangle
+  
+  
+          (start -1.27 3.81)
+  
+  
+          (end 1.27 -6.35)
+  
+  
+          (stroke
+  
+  
+            (width 0.254)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type background)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.5334 2.8702) (xy 0.3302 2.032)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.5334 0.3302) (xy 0.3302 -0.508)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.5334 -2.2098) (xy 0.3302 -3.048)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.5334 -4.7498) (xy 0.3302 -5.588)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.3556 3.048) (xy 0.508 2.2098)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.3556 0.508) (xy 0.508 -0.3302)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.3556 -2.032) (xy 0.508 -2.8702)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (polyline
+  
+  
+          (pts
+  
+  
+            (xy -0.3556 -4.572) (xy 0.508 -5.4102)
+  
+  
+          )
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (circle
+  
+  
+          (center 0 2.54)
+  
+  
+          (radius 0.635)
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (circle
+  
+  
+          (center 0 0)
+  
+  
+          (radius 0.635)
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (circle
+  
+  
+          (center 0 -2.54)
+  
+  
+          (radius 0.635)
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (circle
+  
+  
+          (center 0 -5.08)
+  
+  
+          (radius 0.635)
+  
+  
+          (stroke
+  
+  
+            (width 0.1524)
+  
+  
+            (type default)
+  
+  
+          )
+  
+  
+          (fill
+  
+  
+            (type none)
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (pin passive line
+  
+  
+          (at -5.08 2.54 0)
+  
+  
+          (length 3.81)
+  
+  
+          (name "Pin_1"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+          (number "1"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (pin passive line
+  
+  
+          (at -5.08 0 0)
+  
+  
+          (length 3.81)
+  
+  
+          (name "Pin_2"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+          (number "2"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (pin passive line
+  
+  
+          (at -5.08 -2.54 0)
+  
+  
+          (length 3.81)
+  
+  
+          (name "Pin_3"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+          (number "3"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+        (pin passive line
+  
+  
+          (at -5.08 -5.08 0)
+  
+  
+          (length 3.81)
+  
+  
+          (name "Pin_4"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+          (number "4"
+  
+  
+            (effects
+  
+  
+              (font
+  
+  
+                (size 1.27 1.27)
+  
+  
+              )
+  
+  
+            )
+  
+  
+          )
+  
+  
+        )
+  
+  
+      )
+  
+  
+      (embedded_fonts no)
+  
+  
+    )
+
+  )
+
+  (symbol (lib_id "Device:R") (at 60.0 60.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "10003399-a1c3-42a6-aecd-d1b93088686b")
+    (property "Reference" "R1" (id 0) (at 53.65 60.0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "3.86ohm" (id 1) (at 60.0 65.5 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HeatedBed:HeatedBed_Heater" (id 2) (at 60.0 54.92 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (id 3) (at 60.0 60.0 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "0ba73a25-fb10-433e-94c7-7effb063e1a6"))
+    (pin "2" (uuid "e2dc9ace-4394-4e15-b406-61df983bf395"))
+    (instances (project "Core-RTheta-Heated-Bed-220mm" (path "/4d7243d3-8729-466f-9b53-39667f31156b" (reference "R1") (unit 1))))
+  )
+  (symbol (lib_id "Device:Thermistor_NTC") (at 130.0 50.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "f0d3eb27-eedd-4834-b6be-924b734d013b")
+    (property "Reference" "TH1" (id 0) (at 123.65 50.0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100K B=3950" (id 1) (at 130.0 42.0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HeatedBed:HeatedBed_Thermistor" (id 2) (at 130.0 44.92 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (id 3) (at 130.0 50.0 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "ab951197-76be-4a50-b55e-f3863bd59d76"))
+    (pin "2" (uuid "53407e7d-a959-4b33-af2a-437c8514fdc5"))
+    (instances (project "Core-RTheta-Heated-Bed-220mm" (path "/4d7243d3-8729-466f-9b53-39667f31156b" (reference "TH1") (unit 1))))
+  )
+  (symbol (lib_id "Connector:Screw_Terminal_01x04") (at 200.0 57.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "ac8f3651-4ead-42dd-8ec2-d38958dd5e81")
+    (property "Reference" "J1" (id 0) (at 200.0 62.5 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Screw_Terminal_01x04" (id 1) (at 200.0 48.5 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal" (id 2) (at 200.0 51.92 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (id 3) (at 200.0 57.0 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "c580ff36-4f3e-4842-886e-f0e609c56aaf"))
+    (pin "2" (uuid "19a846ad-8fc4-4d97-8843-019f9cd37910"))
+    (pin "3" (uuid "2f9451d3-d15f-49d5-9e7c-109d3a4bda87"))
+    (pin "4" (uuid "163cfaa0-03f1-46a0-ae37-4ccf9dd91b98"))
+    (instances (project "Core-RTheta-Heated-Bed-220mm" (path "/4d7243d3-8729-466f-9b53-39667f31156b" (reference "J1") (unit 1))))
+  )
+
+  (wire (pts (xy 194.92 59.54) (xy 190.00 59.54) (xy 190.00 63.81) (xy 60.00 63.81)) (stroke (width 0) (type default)) (uuid "22222222-2222-2222-2222-222222222222"))
+  (label "H+" (at 100.00 63.81 0) (effects (font (size 1.27 1.27))) (uuid "0b88a693-5acb-4d9d-a1f6-b6437b189f68"))
+  (label "H-" (at 100.00 56.19 0) (effects (font (size 1.27 1.27))) (uuid "0e26d8c1-2c94-4d84-b0e1-7ac11441d121"))
+  (label "TH" (at 140.00 53.81 0) (effects (font (size 1.27 1.27))) (uuid "796a3337-ec62-4796-a94d-809363132c6b"))
+  (label "TH_GND" (at 138.00 46.19 0) (effects (font (size 1.27 1.27))) (uuid "618ebab3-fc75-4475-9af6-9519f0386505"))
+
+  (sheet_instances
+
+    (path "/4d7243d3-8729-466f-9b53-39667f31156b" (page "1"))
+
+  )
+
+  (embedded_fonts no)
+
+)
+

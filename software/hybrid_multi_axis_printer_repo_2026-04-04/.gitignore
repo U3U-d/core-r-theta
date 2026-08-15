@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.Python
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+build/
+dist/
+site/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local generated outputs
+.pytest_tmp/
+.test-output/
+example_output/
+pytest-cache-files-*/
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/

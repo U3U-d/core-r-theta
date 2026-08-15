@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core-RTheta 220mm Heated Bed — PCB Preview</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel2: #1c2333;
+    --border: #2d333b;
+    --text: #e6edf3;
+    --dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --copper: #b87333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 24px; min-height: 100vh;
+  }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .subtitle { color: var(--dim); font-size: 13px; margin-bottom: 20px; }
+  .layout { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .canvas-card { flex: 0 0 auto; }
+  .controls-card { flex: 1 1 320px; min-width: 300px; }
+  svg.pcb { display: block; background: #0a0e14; border-radius: 8px; }
+  .control-row { margin-bottom: 14px; }
+  .control-label { font-size: 12px; color: var(--dim); margin-bottom: 6px; display: block; }
+  .seg { display: flex; gap: 6px; }
+  .seg button {
+    flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--dim); cursor: pointer; font-size: 13px;
+    transition: all .15s;
+  }
+  .seg button:hover { border-color: var(--accent); color: var(--text); }
+  .seg button.active { background: var(--accent); color: #0d1117; font-weight: 600; }
+  .toggle-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; }
+  .toggle-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+  .toggle-row .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .stat .k { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+  .stat .v { font-size: 16px; font-weight: 600; margin-top: 2px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; }
+  .badge.green { background: rgba(63,185,80,.15); color: var(--green); }
+  .badge.yellow { background: rgba(210,153,34,.15); color: #d29922; }
+  .badge.red { background: rgba(248,81,73,.15); color: var(--red); }
+  .warn { background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.3); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #d29922; margin-top: 10px; line-height: 1.5; }
+  .note { font-size: 12px; color: var(--dim); line-height: 1.6; margin-top: 8px; }
+  code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Core-RTheta 220mm Circular Heated Bed PCB <span class="badge green">v2.0</span></h1>
+<div class="subtitle">EasyEDA Pro target · JLCPCB manufacturing · Parametric live render</div>
+
+<div class="layout">
+
+  <!-- CANVAS -->
+  <div class="card canvas-card">
+    <svg id="pcb" class="pcb" width="560" height="560" viewBox="0 0 240 240"></svg>
+    <div class="note" style="margin-top:8px">Grid = 20 mm · Board Ø 220 mm · Mounting holes on Ø 200 mm BCD</div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="card controls-card">
+    <div class="control-row">
+      <span class="control-label">Copper variant</span>
+      <div class="seg" id="variantSeg">
+        <button data-v="1oz" >1oz · 31% fill</button>
+        <button data-v="2oz" class="active">2oz · 62% fill</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <span class="control-label">Layers</span>
+      <div class="toggle-row"><input type="checkbox" id="chkSpiral" checked><span class="swatch" style="background:var(--red)"></span> Bottom copper — heater spiral</div>
+      <div class="toggle-row"><input type="checkbox" id="chkHatch" checked><span class="swatch" style="background:var(--accent)"></span> Top copper — balancing hatch</div>
+      <div class="toggle-row"><input type="checkbox" id="chkOutline" checked><span class="swatch" style="background:var(--green)"></span> Board outline + mounting holes</div>
+      <div class="toggle-row"><input type="checkbox" id="chkPads" checked><span class="swatch" style="background:#fff"></span> Pads (H+ centre, H− edge, thermistor)</div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="warn">⚠️ Current density 89 A/mm² is high by signal-trace standards but <b>normal for PCB heaters</b>. Fill factor 62.5% (2oz) gives good heating uniformity. Trace resistance will rise ~31% at 100°C — PID compensates.</div>
+    <div class="note">Design files: <code>heated-bed-pcb/gerbers/2oz/</code> (RS-274X) · <code>svg-exports/2oz/</code> (EasyEDA import) · <code>milestone-3-pcb/generate_pcb_v2.py</code> (parametric generator)</div>
+  </div>
+</div>
+
+<script>
+// ── Design parameters ─────────────────────────────────────────────
+const BOARD_R = 110;          // mm
+const EDGE_CLR = 2;           // mm
+const MOUNT_BCD = 200;        // mm
+const MOUNT_DRILL = 3.2;      // mm
+const MOUNT_PAD = 6;          // mm
+const INNER_R = 10;           // mm
+const OUTER_R = 90;           // mm
+const C_PAD = 8;              // centre pad radius
+const TH_GAP = 0.4;           // thermistor pad half-gap
+
+const V = {
+  '1oz': { tw: 1.0, sp: 2.2, turns: 25, len: 7854, fill: 31.2, j: 177.7, label: '1oz Copper (standard)' },
+  '2oz': { tw: 1.0, sp: 0.6, turns: 50, len: 15708, fill: 62.5, j: 88.8, label: '2oz Copper (high fill)' },
+};
+const RES = 3.86, PWR = 149, AMP = 6.22, VOLT = 24;
+
+const svg = document.getElementById('pcb');
+const NS = 'http://www.w3.org/2000/svg';
+const C = 120; // canvas centre (240 viewBox)
+
+function el(name, attrs) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+function clear() { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+
+// ── Geometry ──────────────────────────────────────────────────────
+function spiralPoints(r0, r1, a, n) {
+  const pts = [];
+  const t0 = r0 / a, t1 = r1 / a;
+  for (let i = 0; i <= n; i++) {
+    const t = t0 + (t1 - t0) * i / n;
+    const r = a * t;
+    pts.push([C + r * Math.cos(t), C - r * Math.sin(t)]);
+  }
+  return pts;
+}
+
+function drawSpiral(v, visible) {
+  if (!visible) return;
+  const a = (v.tw + v.sp) / (2 * Math.PI);
+  const pts = spiralPoints(INNER_R, OUTER_R, a, 4000);
+  const d = 'M ' + pts.map(p => p.map(n => n.toFixed(3)).join(',')).join(' L ');
+  const path = el('path', { d, fill: 'none', stroke: '#f85149', 'stroke-width': v.tw, 'stroke-linecap': 'round', opacity: 0.92 });
+  svg.appendChild(path);
+}
+
+function drawHatch(v, visible) {
+  if (!visible) return;
+  const grid = 2.5, tw = 0.5, g = el('g', { stroke: '#58a6ff', 'stroke-width': tw, opacity: 0.45 });
+  for (let y = C - OUTER_R; y <= C + OUTER_R; y += grid) {
+    const dy = y - C, r2o = OUTER_R*OUTER_R - dy*dy;
+    if (r2o <= 0) continue;
+    const xr = Math.sqrt(r2o);
+    const r2i = INNER_R*INNER_R - dy*dy;
+    if (r2i > 0) {
+      const xi = Math.sqrt(r2i);
+      for (const s of [[C-xr, C-xi], [C+xi, C+xr]]) {
+        const l = el('line', { x1: s[0], y1: y, x2: s[1], y2: y });
+        g.appendChild(l);
+      }
+    } else if (Math.abs(dy) <= INNER_R) {
+      g.appendChild(el('line', { x1: C-xr, y1: y, x2: C+xr, y2: y }));
+    }
+  }
+  for (let x = C - OUTER_R; x <= C + OUTER_R; x += grid) {
+    const dx = x - C, r2o = OUTER_R*OUTER_R - dx*dx;
+    if (r2o <= 0) continue;
+    const yr = Math.sqrt(r2o);
+    const r2i = INNER_R*INNER_R - dx*dx;
+    if (r2i > 0) {
+      const yi = Math.sqrt(r2i);
+      for (const s of [[C-yr, C-yi], [C+yi, C+yr]]) {
+        g.appendChild(el('line', { x1: x, y1: s[0], x2: x, y2: s[1] }));
+      }
+    } else if (Math.abs(dx) <= INNER_R) {
+      g.appendChild(el('line', { x1: x, y1: C-yr, x2: x, y2: C+yr }));
+    }
+  }
+  svg.appendChild(g);
+}
+
+function drawOutline(visible) {
+  if (!visible) return;
+  svg.appendChild(el('circle', { cx: C, cy: C, r: BOARD_R, fill: 'none', stroke: '#3fb950', 'stroke-width': 0.5 }));
+  // edge clearance dashed
+  svg.appendChild(el('circle', { cx: C, cy: C, r: BOARD_R - EDGE_CLR, fill: 'none', stroke: '#3fb950', 'stroke-width': 0.2, 'stroke-dasharray': '1.5 1.5', opacity: 0.6 }));
+  // grid 20mm
+  const g = el('g', { stroke: '#21262d', 'stroke-width': 0.1 });
+  for (let k = -5; k <= 5; k++) {
+    g.appendChild(el('line', { x1: C + k*20, y1: C - BOARD_R, x2: C + k*20, y2: C + BOARD_R }));
+    g.appendChild(el('line', { x1: C - BOARD_R, y1: C + k*20, x2: C + BOARD_R, y2: C + k*20 }));
+  }
+  svg.appendChild(g);
+  // mounting holes at 45/135/225/315
+  for (let i = 0; i < 4; i++) {
+    const ang = Math.PI/180 * (i*90 + 45);
+    const mx = C + (MOUNT_BCD/2) * Math.cos(ang), my = C - (MOUNT_BCD/2) * Math.sin(ang);
+    svg.appendChild(el('circle', { cx: mx, cy: my, r: MOUNT_DRILL/2, fill: '#0d1117', stroke: '#f0883e', 'stroke-width': 0.3 }));
+    svg.appendChild(el('circle', { cx: mx, cy: my, r: MOUNT_PAD/2, fill: 'none', stroke: '#f0883e', 'stroke-width': 0.15, 'stroke-dasharray': '1 1', opacity: 0.7 }));
+  }
+  // centre crosshair
+  svg.appendChild(el('line', { x1: C-5, y1: C, x2: C+5, y2: C, stroke: '#3fb950', 'stroke-width': 0.15 }));
+  svg.appendChild(el('line', { x1: C, y1: C-5, x2: C, y2: C+5, stroke: '#3fb950', 'stroke-width': 0.15 }));
+}
+
+function drawPads(visible) {
+  if (!visible) return;
+  // H+ centre pad
+  svg.appendChild(el('circle', { cx: C, cy: C, r: C_PAD, fill: '#f85149', opacity: 0.25, stroke: '#f85149', 'stroke-width': 0.2 }));
+  // thermistor pads
+  const tsz = 1.5;
+  for (const s of [-1, 1]) {
+    svg.appendChild(el('rect', { x: C + s*TH_GAP - tsz/2, y: C - tsz/2, width: tsz, height: tsz, fill: '#e6edf3', stroke: '#f85149', 'stroke-width': 0.15 }));
+  }
+  // H- outer pad at spiral end
+  const a = (curV.tw + curV.sp) / (2*Math.PI);
+  const tEnd = OUTER_R / a;
+  const ox = C + OUTER_R * Math.cos(tEnd), oy = C - OUTER_R * Math.sin(tEnd);
+  svg.appendChild(el('circle', { cx: ox, cy: oy, r: 3, fill: '#f85149', opacity: 0.25, stroke: '#f85149', 'stroke-width': 0.2 }));
+  // labels
+  const t1 = el('text', { x: C, y: C + 14, 'font-size': 3, fill: '#e6edf3', 'text-anchor': 'middle', 'font-family': 'monospace' });
+  t1.textContent = 'H+ / TH';
+  svg.appendChild(t1);
+  const t2 = el('text', { x: ox, y: oy - 5, 'font-size': 2.6, fill: '#e6edf3', 'text-anchor': 'middle', 'font-family': 'monospace' });
+  t2.textContent = 'H−';
+  svg.appendChild(t2);
+  const t3 = el('text', { x: C, y: C + BOARD_R - 4, 'font-size': 2.2, fill: '#8b949e', 'text-anchor': 'middle', 'font-family': 'monospace' });
+  t3.textContent = 'Core-RTheta Heated Bed · 220mm · 24V · 3.86Ω · 149W';
+  svg.appendChild(t3);
+}
+
+// ── State & render ────────────────────────────────────────────────
+let curV = V['2oz'];
+function state() {
+  return {
+    spiral: document.getElementById('chkSpiral').checked,
+    hatch: document.getElementById('chkHatch').checked,
+    outline: document.getElementById('chkOutline').checked,
+    pads: document.getElementById('chkPads').checked,
+  };
+}
+function render() {
+  clear();
+  const s = state();
+  drawOutline(s.outline);
+  drawSpiral(curV, s.spiral);
+  drawHatch(curV, s.hatch);
+  drawPads(s.pads);
+  updateStats();
+}
+function updateStats() {
+  const html = [
+    ['Resistance (cold)', RES.toFixed(2) + ' Ω'],
+    ['Power @ 24V (cold)', PWR + ' W'],
+    ['Power @ 100°C', '114 W'],
+    ['Current', AMP.toFixed(2) + ' A'],
+    ['Fill factor', curV.fill.toFixed(1) + '%'],
+    ['Current density', curV.j.toFixed(0) + ' A/mm²'],
+    ['Trace length', (curV.len/1000).toFixed(2) + ' m'],
+    ['Turns', String(curV.turns)],
+  ].map(([k,v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  document.getElementById('stats').innerHTML = html;
+}
+
+// events
+document.querySelectorAll('#variantSeg button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#variantSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curV = V[b.dataset.v];
+    render();
+  });
+});
+['chkSpiral','chkHatch','chkOutline','chkPads'].forEach(id => {
+  document.getElementById(id).addEventListener('change', render);
+});
+
+render();
+</script>
+</body>
+</html>

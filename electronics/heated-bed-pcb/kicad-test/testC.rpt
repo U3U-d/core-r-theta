@@ -1,0 +1,22 @@
+** Drc report for testC.kicad_pcb **
+** Created on 2026-08-09T11:28:35 **
+** Report includes: Errors, Warnings **
+
+** Found 1 DRC violations **
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(0.0000 mm, 0.0000 mm): Pad 1 [<no net>] of R1 on bottom_cu
+    @(0.0000 mm, 0.0000 mm): Segment [<no net>] of R1 on bottom_cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

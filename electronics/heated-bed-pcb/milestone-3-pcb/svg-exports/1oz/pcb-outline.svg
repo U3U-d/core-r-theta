@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="907.09px" height="907.09px"
+     viewBox="0 0 240.0 240.0"
+     id="Heated Bed - 1oz Copper (standard)">
+  <title>Heated Bed - 1oz Copper (standard)</title>
+  <circle cx="120.0000" cy="120.0000" r="110.0000" fill="none" stroke="#00FF00" stroke-width="0.3"/>
+  <line x1="115.0000" y1="120.0000" x2="125.0000" y2="120.0000" stroke="#00FF00" stroke-width="0.1"/>
+  <line x1="120.0000" y1="115.0000" x2="120.0000" y2="125.0000" stroke="#00FF00" stroke-width="0.1"/>
+  <circle cx="190.7107" cy="49.2893" r="1.6000" fill="white" stroke="black" stroke-width="0.15"/>
+  <circle cx="190.7107" cy="49.2893" r="3.0000" fill="none" stroke="#888888" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="49.2893" cy="49.2893" r="1.6000" fill="white" stroke="black" stroke-width="0.15"/>
+  <circle cx="49.2893" cy="49.2893" r="3.0000" fill="none" stroke="#888888" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="49.2893" cy="190.7107" r="1.6000" fill="white" stroke="black" stroke-width="0.15"/>
+  <circle cx="49.2893" cy="190.7107" r="3.0000" fill="none" stroke="#888888" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="190.7107" cy="190.7107" r="1.6000" fill="white" stroke="black" stroke-width="0.15"/>
+  <circle cx="190.7107" cy="190.7107" r="3.0000" fill="none" stroke="#888888" stroke-width="0.2" stroke-dasharray="1 1"/>
+</svg>

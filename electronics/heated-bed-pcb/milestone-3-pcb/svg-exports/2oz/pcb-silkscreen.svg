@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="907.09px" height="907.09px"
+     viewBox="0 0 240.0 240.0"
+     id="Heated Bed - 2oz Copper (high fill)">
+  <title>Heated Bed - 2oz Copper (high fill)</title>
+  <text x="120.0000" y="134.0000" font-family="monospace" font-size="3.5" fill="white" text-anchor="middle">H+</text>
+  <text x="120.0000" y="24.0000" font-family="monospace" font-size="3" fill="white" text-anchor="middle">H-</text>
+  <text x="120.0000" y="106.0000" font-family="monospace" font-size="2.5" fill="white" text-anchor="middle">TH (100K NTC)</text>
+  <text x="120.0000" y="226.0000" font-family="monospace" font-size="2.2" fill="white" text-anchor="middle">Core-R-Theta | 220mm | 24V | 2oz Copper (high fill) | v2.0</text>
+  <circle cx="125.0000" cy="131.0000" r="0.8000" fill="white" stroke-width="0.1"/>
+</svg>

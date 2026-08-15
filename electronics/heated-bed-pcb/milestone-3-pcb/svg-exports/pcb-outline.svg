@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="907.09px" height="907.09px"
+     viewBox="0 0 240.0 240.0"
+     id="Heated Bed - Board Outline">
+  <title>Heated Bed - Board Outline</title>
+  <circle cx="120.0" cy="120.0" r="110.0" fill="none" stroke="#00FF00" stroke-width="0.3"/>
+  <path d="M 115.0,120.0 L 125.0,120.0" stroke="#00FF00" stroke-width="0.1"/>
+  <path d="M 120.0,115.0 L 120.0,125.0" stroke="#00FF00" stroke-width="0.1"/>
+  <circle cx="120.0" cy="20.0" r="1.6" fill="white" stroke="black" stroke-width="0.1"/>
+  <circle cx="120.0" cy="20.0" r="3.0" fill="none" stroke="gray" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="220.0" cy="120.0" r="1.6" fill="white" stroke="black" stroke-width="0.1"/>
+  <circle cx="220.0" cy="120.0" r="3.0" fill="none" stroke="gray" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="120.0" cy="220.0" r="1.6" fill="white" stroke="black" stroke-width="0.1"/>
+  <circle cx="120.0" cy="220.0" r="3.0" fill="none" stroke="gray" stroke-width="0.2" stroke-dasharray="1 1"/>
+  <circle cx="20.0" cy="120.00000000000001" r="1.6" fill="white" stroke="black" stroke-width="0.1"/>
+  <circle cx="20.0" cy="120.00000000000001" r="3.0" fill="none" stroke="gray" stroke-width="0.2" stroke-dasharray="1 1"/>
+</svg>

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Hybrid Multi-Axis Printer Pipeline
+message: "If you use this software in research, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Codex
+    given-names: OpenAI
+repository-code: https://github.com/USER_OR_ORG/hybrid-multi-axis-printer
+license: MIT
+version: 0.1.0
+date-released: 2026-04-01
+keywords:
+  - additive manufacturing
+  - non-planar printing
+  - multi-axis kinematics
+  - computational geometry
+  - klipper

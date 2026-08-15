@@ -1,0 +1,34 @@
+Name,Purpose,Quantity,Total Cost (USD),Link,Distributor
+2040 Extrusion 350mm,Main frame structure,1,12.0,,AliExpress
+2040 Extrusion 100mm,Frame support,1,6.0,,AliExpress
+2020 Extrusion 150mm,Frame structure,1,5.0,,AliExpress
+2020 Extrusion 250mm,Frame structure,1,7.0,,AliExpress
+2020 Corner Brackets,Frame assembly,10,10.0,,AliExpress
+2020 T-Nuts (50 pack),Mounting hardware,1,8.0,,AliExpress
+MGN9 250mm Rail,Linear motion,1,18.0,,AliExpress
+MGN12 250mm Rail,Linear motion,2,40.0,,AliExpress
+MGN9C Block,Rail carriage,2,12.0,,AliExpress
+MGN12H Block,Rail carriage,2,20.0,,AliExpress
+M4 Screw Set,General assembly,1,10.0,,AliExpress
+M3 Screw Set (incl. 40mm),General assembly,1,12.0,,AliExpress
+M3 Square Nuts (50),Mounting hardware,1,6.0,,AliExpress
+MR85ZZ Bearings,B-axis rotation,4,8.0,,AliExpress
+6810ZZ Bearings,C-axis rotation,2,12.0,,AliExpress
+5mm Rod (50mm),Axis support,1,3.0,,AliExpress
+5mm Flange Coupling,Motor connection,1,4.0,,AliExpress
+5x11x6 Collet,B-axis component,1,5.0,,AliExpress
+NEMA 17 w/ Lead Screw,Z-axis motion,1,25.0,,AliExpress
+T8 Lead Screw Nut,Z-axis motion,1,5.0,,AliExpress
+NEMA 17 Motors (34mm),Motion system,3,45.0,,AliExpress
+GT2 Belt Loop 410mm,XY motion,1,4.0,,AliExpress
+GT2 Belt Loop 760mm,XY motion,1,6.0,,AliExpress
+GT2 Pulley 16T,Motion drive,2,6.0,,AliExpress
+GT2 Idler 16T (no teeth),Belt routing,4,8.0,,AliExpress
+GT2 Pulley 40T,Rotation system,1,5.0,,AliExpress
+GT2 Idler 16T (with teeth),Belt routing,2,6.0,,AliExpress
+Control Board (Klipper compatible),Printer control,1,35.0,,AliExpress
+24V 10A Power Supply,Power system,1,20.0,,AliExpress
+5.5x2.5 Power Plug,Power connection,1,3.0,,AliExpress
+Long Nozzle,Hotend component,1,5.0,,AliExpress
+Aquarium Pump,Experimental system,1,12.0,,AliExpress
+BIQU H2 V2S Extruder,Filament extrusion,1,80.0,,AliExpress

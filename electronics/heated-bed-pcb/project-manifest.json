@@ -1,0 +1,106 @@
+{
+  "project": {
+    "name": "Core-R-Theta-Heated-Bed-220mm",
+    "version": "2.0.0",
+    "date": "2026-08-03",
+    "cad_platform": "EasyEDA Pro",
+    "manufacturer": "JLCPCB",
+    "component_source": "LCSC"
+  },
+  "specifications": {
+    "board_diameter_mm": 220.0,
+    "board_thickness_mm": 1.6,
+    "layers": 2,
+    "material": "FR-4 TG150",
+    "solder_mask": "Matte Black",
+    "silkscreen": "White",
+    "surface_finish": "HASL (lead-free)",
+    "supply_voltage": "24V DC"
+  },
+  "variants": {
+    "1oz": {
+      "label": "1oz Copper (standard)",
+      "copper_thickness_um": 35,
+      "trace_width_mm": 1.0,
+      "trace_spacing_mm": 2.2,
+      "pitch_mm": 3.2,
+      "turns": 25,
+      "trace_length_m": 7.85,
+      "resistance_cold_ohm": 3.86,
+      "power_cold_watts": 149,
+      "current_amps": 6.22,
+      "fill_factor_pct": 31.2,
+      "current_density_a_per_mm2": 177.7
+    },
+    "2oz": {
+      "label": "2oz Copper (high fill) — RECOMMENDED",
+      "copper_thickness_um": 70,
+      "trace_width_mm": 1.0,
+      "trace_spacing_mm": 0.6,
+      "pitch_mm": 1.6,
+      "turns": 50,
+      "trace_length_m": 15.71,
+      "resistance_cold_ohm": 3.86,
+      "power_cold_watts": 149,
+      "current_amps": 6.22,
+      "fill_factor_pct": 62.5,
+      "current_density_a_per_mm2": 88.8
+    }
+  },
+  "top_copper_hatch": {
+    "trace_width_mm": 0.5,
+    "grid_pitch_mm": 2.5,
+    "coverage": "annulus r=10mm to r=90mm",
+    "electrical": "floating (isolated)"
+  },
+  "thermistor": {
+    "type": "NTC 100K B=3950",
+    "package": "0805",
+    "placement": "centre",
+    "lcsc_candidates": ["C917692", "C143396", "C145178"]
+  },
+  "mounting": {
+    "hole_count": 4,
+    "bolt_circle_diameter_mm": 200.0,
+    "drill_diameter_mm": 3.2,
+    "screw_type": "M3",
+    "angles_deg": [45, 135, 225, 315]
+  },
+  "files": {
+    "svgs": {
+      "1oz": "svg-exports/1oz/",
+      "2oz": "svg-exports/2oz/"
+    },
+    "gerbers": {
+      "1oz": "gerbers/1oz/",
+      "2oz": "gerbers/2oz/"
+    },
+    "generator": "milestone-3-pcb/generate_pcb_v2.py",
+    "bom": "milestone-4-manufacturing/BOM_AND_MFG.md",
+    "design_review": "milestone-5-review/DESIGN_REVIEW.md"
+  },
+  "jlcpcb_compliance": {
+    "all_checks_pass": true,
+    "checks": {
+      "min_trace_width": "1.0mm vs 0.15mm min",
+      "min_spacing": "0.6mm vs 0.15mm min",
+      "min_drill": "3.2mm vs 0.30mm min",
+      "copper_to_edge": "2.0mm vs 0.20mm min",
+      "board_size": "220mm vs 670x600mm max",
+      "annular_ring": "1.4mm vs 0.25mm min",
+      "solder_mask_bridge": ">0.5mm vs 0.10mm min",
+      "copper_balancing": "top hatch present"
+    }
+  },
+  "next_steps": [
+    "Choose variant (recommended: 2oz)",
+    "Open EasyEDA Pro → new project",
+    "Import SVGs → convert to native tracks",
+    "Place thermistor footprint",
+    "Route thermistor traces",
+    "Run DRC",
+    "Export Gerbers from EasyEDA",
+    "Upload to JLCPCB → DFM check",
+    "Order prototype (5 pcs minimum)"
+  ]
+}
