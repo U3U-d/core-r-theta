@@ -1,30 +1,29 @@
 # Journal
 
-Your Hack Club journal in your own words. Three overlapping files exist:
+My Hack Club journal in my own words. There are a few overlapping exports.
 
 | File | What it is |
 |---|---|
-| `journal-stasis-export.md` | Canonical export you pasted on 2026-08-15 (Stasis "Timeline" order, images stripped) |
-| `journal-supplement-bom-and-failure-analysis.md` | Second paste (2026-08-15): entry numbering, failure-analysis table, final BOM table |
-| `Fallout_Compatible_Journal.md` | Earlier markdown export, same entries with per-entry work dates (Mar–Apr 2026) |
-| `JOURNAL.md` | Shortest export (6 entries, Mar 2026) |
-| `Project_ 4 Axis 3D Printer.pdf` | PDF export of the journal (older draft) |
+| `journal-stasis-export.md` | The export I pasted on Aug 15, 2026. Stasis timeline order, images stripped. |
+| `Fallout_Compatible_Journal.md` | An earlier export with per entry dates from March to April 2026. |
+| `JOURNAL.md` | The shortest export, six entries from March 2026. |
+| `Project_ 4 Axis 3D Printer.pdf` | A PDF export of an older draft. |
+| `journal-supplement-bom-and-failure-analysis.md` | The second paste with entry numbers, the failure table, and the final BOM. |
 
-## Date note (consistency issue)
+## The dates disagree
 
-The three exports disagree on dates. `Fallout_Compatible_Journal.md` gives
-work dates 3/22 → 4/12/2026; the Stasis export re-dates every entry to
-Jul 6, 2026 (likely the migration timestamp, not the real work date). Do not
-treat either set as authoritative for "hours logged" — pull the correct
-figures from your Hack Club account and record them in
-`docs/update-ships.md` when you write it.
+`Fallout_Compatible_Journal.md` puts the work in March and April 2026. The
+Stasis export re-dates every entry to July 6, 2026, which is probably the
+migration date, not the real work date. For hours logged I should pull the
+correct numbers from my Hack Club account, not from these files.
 
-## Key facts to cite from the journal (so docs stay truthful)
+## Numbers worth citing
 
-- Firmware: **Klipper** (chosen over Marlin), SKR Mini E3 V3.0.
-- X/Y belt differential: 80 steps/mm; Z (2 mm lead linear stepper): 1600 steps/mm.
-- θ (rotating toolhead): ~8.89 steps/deg, ±180° software limit until slip ring.
-- Polar bed: 3:1 belt reduction, ~0.0375°/step.
-- Build volume: 250×250×250 mm; 2020/2040 extrusion; MGN rails; BIQU H2 V2S.
-- Budget constraint: US$300 (Macondo).
-- Design lineage: Joshua Bird → @Bolado's Onshape remix → this project.
+- Firmware: Klipper on SKR Mini E3 V3.0, chosen over Marlin.
+- X/Y differential: 80 steps/mm. Z at 2 mm lead: 1600 steps/mm.
+- Tool rotation: about 8.89 steps per degree, with a 180 degree limit until
+  the slip ring is in.
+- Polar bed: 3:1 reduction, about 0.0375 degrees per step.
+- Build volume 250x250x250 mm, 2020/2040 extrusion, MGN rails, BIQU H2 V2S.
+- Budget US$300.
+- Lineage: Joshua Bird, then @Bolado's Onshape remix, then this project.

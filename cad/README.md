@@ -1,23 +1,23 @@
-# CAD — how this folder is organized
+# CAD
 
-No original files were deleted. Everything here is a **copy** of files from
-`~/Downloads`, which remains untouched.
+Nothing in Downloads was deleted. Everything here is a copy.
 
-- `step/` — canonical STEP exports (latest version of each part, by file mtime)
-- `stl/` — canonical STL exports (latest version of each part, by file mtime)
-- `step/vendor-parts/` — downloaded COTS part models (motors/gears, 9 files)
-- `_archive/` — older duplicates of the canonical parts (kept for history)
-- `_unfiled/` — parts whose purpose I could not confirm; see
-  `../CONSOLIDATION-REPORT.md` §"Needs your decision"
+- `step/` has the newest STEP export of each part.
+- `stl/` has the newest STL export of each part.
+- `step/vendor-parts/` has downloaded models for bought parts like motors and
+  gears, nine files total.
+- `_archive/` has older copies of the same parts, kept for history.
+- `_unfiled/` has parts I could not identify. See
+  `../CONSOLIDATION-REPORT.md` for the list.
 
-## Known caveats
+## Things to watch
 
-- "Latest by mtime" is a heuristic. If a newer export is not the one you
-  actually used, move it into `_archive/` and promote the right one.
-- `Core R Theta Assembly Copy 1 Copy 1.stl` is **454 MB** and
-  `Mk2 V9.stl` / `wheel-assembly … v8_1.stl` are tens of MB each. These exceed
-  GitHub's 100 MB file limit — keep them out of git or attach them to a
-  Release/LFS.
-- Onshape `.goo` exports for the pulleys were left out of the repo (large,
-  duplicative); the source CAD (Fusion `.f3z` / Onshape) should be archived
-  separately from the git repo.
+- "Newest by file date" is just a guess at which version is right. If the
+  newest export is not the one I actually used, move it to `_archive/` and
+  promote the correct one.
+- `Core R Theta Assembly Copy 1 Copy 1.stl` is 434 MB, and `Mk2 V9.stl` and
+  `wheel-assembly - Wheel Base - 8mm rex L v8_1.stl` are tens of MB each.
+  These are too big for GitHub. Keep them in a Release or on Git LFS instead
+  of the git history.
+- The Onshape `.goo` exports for the pulleys were left out. The real source
+  CAD should be archived somewhere separate from the git repo.

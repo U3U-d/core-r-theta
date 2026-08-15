@@ -1,196 +1,203 @@
 # Kinematics
 
-**Status: PARTIALLY IMPLEMENTED / NOT TESTED.** The math is documented in the
-journal and implemented in the software pipeline, but no firmware config for
-the physical machine exists yet, and nothing has been run on hardware.
+This file is where I keep the coordinate systems and the motion math. The
+status right now: the math is written down in my journal and implemented in
+the software pipeline, but there is no working firmware config for the
+physical machine yet, and none of it has run on hardware.
 
-This document is the single authoritative source for coordinate systems and
-kinematics. It deliberately separates what is **verified from files** from
-what is **claimed in the journal** from what is **unresolved**.
+Every claim below is tagged with where it came from, so nothing gets
+presented as more certain than it is.
 
----
+## 1. The machine
 
-## 1. Machine layout (agreed by CAD, journal, and BOM)
-
-Four degrees of freedom:
+Four degrees of freedom, agreed on by the CAD, the journal, and the BOM.
 
 | Axis | Motion | Drive |
 |---|---|---|
-| X/Y | planar toolhead motion | belt **differential** gantry (2 steppers, T-bot/CoreXY-like) |
-| Z | vertical toolhead/bed motion | leadscrew (mechanism disputed, see §7) |
-| Bed rotation | rotating build platform about vertical | separate stepper + belt reduction |
-| Tool rotation | toolhead tilt about radial-plane axis | shared with the X/Y differential |
+| X/Y | planar toolhead motion | belt differential gantry, two steppers, CoreXY style |
+| Z | vertical motion | leadscrew, but which kind is disputed, see section 7 |
+| Bed | build platform rotates about vertical | separate stepper plus belt reduction |
+| Tool | toolhead tilts in the radial plane | shared with the X/Y differential |
 
-The bed is ~220 mm diameter; target build volume ~250×250×250 mm.
+Bed is about 220 mm diameter. Target build volume is 250x250x250 mm.
 
 ## 2. Coordinate systems
 
-Four frames must not be conflated:
+There are four frames and they are not the same thing.
 
-1. **Model frame** — the input STL's coordinates.
-2. **Deformed frame** — the pipeline's geometry after the printability-field
-   deformation (`software/…/deformation.py`). Planar slicing happens here.
-3. **Machine/logical frame** — the axes emitted to firmware
-   (`X Y Z A B` in the pipeline; `X Y Z θ + bed` in the journal).
-4. **Physical frame** — the actual nozzle pose in space (position + tilt).
+1. Model frame, the input STL coordinates.
+2. Deformed frame, the geometry after the printability field deformation in
+   `software/.../deformation.py`. Planar slicing happens here.
+3. Machine frame, the axes the firmware receives. The pipeline emits X Y Z A
+   B. The journal writes X Y Z plus theta and the bed.
+4. Physical frame, where the nozzle actually is and which way it points.
 
-The pipeline flow is: model → deform → slice → inverse-map → machine axes.
+The pipeline flow is model, then deform, then slice, then inverse map, then
+machine axes.
 
-## 3. Axis naming — UNRESOLVED (pick one and delete the others)
+## 3. Axis naming, still open
+
+Different sources name the rotary axes differently. This has to get settled
+before any firmware or G-code contract is final.
 
 | Source | Bed rotation | Tool rotation | Notes |
 |---|---|---|---|
-| Joshua Bird's RRF config | `C` | `B` | `M669 K0` 4-axis vs `M669 K7` polar |
-| Your journal / BOM | "polar/A" | `θ` | "C-axis rotating bed", "B-axis rotation" in the old BOM |
-| Software pipeline | `A` | `B` | `A = atan2(y, x)`, `B = surface-normal tilt` |
+| Bird's RRF config | C | B | M669 K0 4 axis vs M669 K7 polar |
+| My journal and BOM | polar or A | theta | older BOM said C for bed, B for tool |
+| Software pipeline | A | B | A = atan2(y, x), B = surface normal tilt |
 
-Until this is settled, no firmware config or G-code contract can be final.
+## 4. Belt differential, X/Y
 
-## 4. Belt differential (X/Y)
-
-Journal form (CoreXY-style):
+Journal form, CoreXY style:
 
 ```
 X = (A + B) / 2
-Y = (A − B) / 2
+Y = (A - B) / 2
 ```
 
-where A and B are the two gantry steppers. Same direction → one axis;
-opposite → the other.
+where A and B are the two gantry motors. Same direction moves one axis,
+opposite direction moves the other.
 
-Pipeline form (with tool-tilt coupling `k`, default 4.0 mm/rad):
+Pipeline form, with a tool tilt coupling k that defaults to 4.0 mm per radian:
 
 ```
-M1 = X + Y + k·B
-M2 = X − Y − k·B
+M1 = X + Y + k*B
+M2 = X - Y - k*B
 ```
 
-so the differential also carries the tool-rotation component. Source:
-`software/…/kinematics.py` (implemented, unit-tested round-trip only).
+so the differential also carries the tool rotation part. Source:
+`software/.../kinematics.py`. It has a round trip unit test and nothing more.
 
-**Step resolution (journal calc):** GT2 2 mm pitch, 20T pulley → 40 mm/rev;
-(200 steps × 16 µsteps) / 40 mm = **80 steps/mm**.
-Status: DOCUMENTED, NOT hardware-verified.
+Steps per mm from the journal: GT2 belt at 2 mm pitch, 20 tooth pulley, so 40
+mm per rev. That is (200 steps x 16 microsteps) / 40 = 80 steps per mm. Not
+checked on hardware.
 
-## 5. Tool rotation (B/θ)
+Note the assembly and BOM use 16 tooth pulleys, which would be 100 steps per
+mm. The journal says 20 tooth. See section 8.
 
-- Driven through the same differential (assembly has `X/B Belt Pulleys Mount`,
-  `X/B Idlers Front Mount`).
-- Journal: **3200 steps / 360° ≈ 8.89 steps/deg**; software limits **±180°**
-  until a slip ring is integrated.
-- BOM/assembly: a **40T GT2 pulley "connected to the nozzle"** and a **16T**
-  motor pulley → 40:16 = **2.5:1** if that is the tool stage. The 8.89 steps/deg
-  and 2.5:1 statements are not yet reconciled against each other.
+## 5. Tool rotation
 
-## 6. Polar bed (C/A) — the reduction question
+Driven through the same differential. The assembly has X/B belt pulley mounts
+and X/B idler mounts.
 
-The journal gives **two conflicting numbers** and the CAD gives a third:
+Journal numbers: 3200 steps per rev over 360 degrees is about 8.89 steps per
+degree. Software limit of 180 degrees either way until a slip ring goes in.
 
-| Evidence | Ratio | Implied step resolution |
+The BOM and assembly show a 40T pulley on the nozzle and a 16T on the motor,
+which is 2.5:1 if that is the tool stage. That has not been reconciled with
+the 8.89 steps per degree number yet.
+
+## 6. Polar bed, and the reduction question
+
+The journal gives two numbers and the CAD gives a third, so this is still
+open.
+
+| Evidence | Ratio | Step size |
 |---|---|---|
-| Journal text ("3:1 belt reduction") | 3:1 | ~0.0375°/step |
-| Journal image caption ("84:16t") | 84:16 = 5.25:1 | ~0.0214°/step |
-| Main assembly pulleys (40T + 16T) | 40:16 = 2.5:1 | ~0.045°/step |
+| Journal text, 3:1 belt reduction | 3:1 | about 0.0375 deg/step |
+| Journal image caption, 84:16t | 5.25:1 | about 0.0214 deg/step |
+| Main assembly pulleys, 40T + 16T | 2.5:1 | about 0.045 deg/step |
 
-**Result: UNRESOLVED.** What the files show:
+What the files actually show:
 
-- The main assembly drives the bed with a **"C Axis 405mm GT2 Belt"** around
-  3D-printed parts (`C Axis Main Body`, `C Axis Middle Hub`, `C Axis Top Hub`)
-  and a `Round Bed Mount`. The driven tooth count is embedded in a printed part,
-  not a named COTS pulley, so it cannot be read from STEP metadata.
-- Standalone pulleys in `cad/stl/` are 20T HTD3, 22T GT2, 56T GT2, 60T GT2,
-  48T GT2 (DeadAxleHub), and 92T HTD3 (DeadAxleHub). **None is 84T**, and none
-  of these appear in the main assembly.
-- A geometric tooth-count on the STLs was attempted and was not reliable enough
-  to trust (noisy facets), so it is not used as evidence.
+- The assembly drives the bed with a "C Axis 405mm GT2 Belt" around printed
+  parts called C Axis Main Body, C Axis Middle Hub, and C Axis Top Hub, plus a
+  Round Bed Mount. The driven tooth count lives inside a printed part, so it
+  cannot be read from STEP metadata.
+- The standalone pulleys in cad/stl are 20T HTD3, 22T GT2, 56T GT2, 60T GT2,
+  48T GT2, and 92T HTD3. None is 84T, and none of them show up in the main
+  assembly.
+- I tried counting teeth from the STL geometry with a script. The result was
+  too noisy to trust, so I am not using it as evidence.
 
-**Action required from you:** open the Onshape/Fusion source and read the tooth
-counts of (a) the pulley on the C-axis driven stage and (b) the motor pulley.
-Report them and this section becomes definitive.
+To close this I need the tooth counts from the Onshape or Fusion source: the
+pulley on the C axis stage and the motor pulley.
 
-Wiring limits the bed to 0–360°; the final BOM adds a slip ring.
+The bed is limited to 0 to 360 degrees by the wiring. The final BOM adds a
+slip ring.
 
-## 7. Z axis — CONTRADICTION
+## 7. Z axis, contradiction
 
-| Source | Mechanism | Steps/mm |
+| Source | Mechanism | Steps per mm |
 |---|---|---|
-| Journal | NEMA 17 **linear** stepper, 2 mm lead | 1600 |
-| Main assembly STEP | **TR8x8 300 mm** leadscrew + T8 nut + coupler + NEMA 17 | 400 |
+| Journal | NEMA 17 linear stepper, 2 mm lead | 1600 |
+| Assembly STEP | TR8x8 300 mm leadscrew plus coupler plus NEMA 17 | 400 |
 
-These are different mechanisms (integrated linear stepper vs leadscrew+coupler).
-The journal describes the linear stepper as a deliberate choice, but the full
-assembly export contains a TR8x8. **Confirm which is current**; they cannot both
-be the machine.
+These are different machines. The journal treats the linear stepper as the
+deliberate choice, but the full assembly export has a TR8x8. One of them has
+to be wrong or outdated.
 
-## 8. Step-resolution summary
+## 8. Step resolution summary
 
 | Axis | Value | Status |
 |---|---|---|
-| X/Y | 80 steps/mm | DOCUMENTED (journal), NOT TESTED |
-| Z | 1600 (2 mm lead) **or** 400 (8 mm lead) | CONTRADICTED, see §7 |
-| Tool θ | ~8.89 steps/deg | DOCUMENTED (journal), NOT TESTED |
-| Bed | ~0.0375°/step (3:1) — disputed | UNRESOLVED, see §6 |
+| X/Y | 80 steps/mm | from journal, not tested. 16T would be 100. |
+| Z | 1600 or 400 | contradicted, see section 7 |
+| Tool | about 8.89 steps/deg | from journal, not tested |
+| Bed | about 0.0375 deg/step at 3:1 | disputed, see section 6 |
 
-## 9. Forward / inverse kinematics (software pipeline, THEORETICAL)
+## 9. Forward and inverse kinematics in the pipeline
 
-`software/…/kinematics.py` defines the logical→motor map (inverse):
+`software/.../kinematics.py` maps logical axes to motors, inverse:
 
 ```
-M1 = X + Y + k·B          k = belt_theta_coupling_mm_per_rad (4.0)
-M2 = X − Y − k·B
-Z_steps = (Z / lead) · steps_per_rev · gear
-A_steps = A · steps_per_rad
-B_steps = B · steps_per_rad
+M1 = X + Y + k*B      k = belt_theta_coupling_mm_per_rad, default 4.0
+M2 = X - Y - k*B
+Z_steps = (Z / lead) * steps_per_rev * gear
+A_steps = A * steps_per_rad
+B_steps = B * steps_per_rad
 ```
 
-and motor→logical (forward):
+and motors back to axes, forward:
 
 ```
 X = (M1 + M2) / 2
-Y = (M1 − M2) / 2 − k·B
+Y = (M1 - M2) / 2 - k*B
 ```
 
-In the toolpath stage, the bed angle is recovered as `A = atan2(y, x)` and the
-tool tilt from the surface normal projected into the radial plane
-(`software/…/toolpath.py`). Status: IMPLEMENTED in code; round-trip unit test
-exists; NOT validated against the physical machine.
+In the toolpath stage the bed angle comes from `A = atan2(y, x)` and the tool
+tilt from the surface normal projected into the radial plane. That is in
+`software/.../toolpath.py`. It is implemented and has a round trip test, but
+it has never been compared against the real machine.
 
-## 10. Machine modes (reference, from Bird's RRF config)
+## 10. Machine modes, from Bird's config
 
-Bird's `third_party/` firmware defines two modes worth mirroring in Klipper:
+Bird's third party firmware has two modes worth copying in Klipper.
 
-- **4-axis mode** (`to4axis.g`): `M584 C0 Z4 X1 B2 E3`, `M669 K0` with a custom
-  axis matrix; uses inverse-time feedrate (`G93`) because rotary and linear axes
-  are treated together.
-- **Polar mode** (`topolar.g`): `M584 Y0 Z4 X1:2 U1 V2 E3`, `M669 K7`; the two
-  `U/V` motors of the differential map to radius and tool rotation.
+- 4 axis mode in `to4axis.g`: `M584 C0 Z4 X1 B2 E3`, `M669 K0` with a custom
+  axis matrix, using inverse time feedrate (G93) because rotary and linear
+  axes move together.
+- Polar mode in `topolar.g`: `M584 Y0 Z4 X1:2 U1 V2 E3`, `M669 K7`. The two
+  U/V motors of the differential map to radius and tool rotation.
 
-Your Klipper config will need the equivalent decision (custom kinematics class
-vs `[corexy]`-style approximation), documented before any G-code is trusted.
+My Klipper config will need the same decision, a custom kinematics class
+instead of a stock corexy.
 
 ## 11. Singularities and limits
 
-- **Bed-center singularity:** at r ≈ 0, `A = atan2(y, x)` is undefined. The
-  pipeline falls back to `radial_fallback_x` for the tool-tilt direction.
-- **Tool tilt limits:** ±70° in the pipeline defaults; ±180° in the journal.
-- **Bed travel:** 0–360° wiring-limited (pre-slip-ring).
-- **Toolhead wiring:** the single most cited mechanical risk in the journal.
+- At bed center, r is about 0, so A = atan2(y, x) is undefined. The pipeline
+  falls back to radial_fallback_x for the tool tilt direction.
+- Tool tilt is clipped to 70 degrees either way in the pipeline defaults, but
+  the journal says 180.
+- Bed travel is 0 to 360 degrees until the slip ring.
+- Toolhead wiring is the risk the journal calls out most.
 
-## 12. Blocker list (must resolve before firmware/G-code are trusted)
+## 12. Blockers before firmware or G-code is trusted
 
-1. Polar bed driven/motor pulley tooth counts (3:1 vs 84:16 vs 40:16).
-2. Z mechanism: linear stepper (2 mm) vs TR8x8 leadscrew (8 mm).
-3. Toolhead: SV06 extruder (in assembly) vs BIQU H2 V2S (journal/BOM).
-4. Controller: Fly E3 Pro V3 (in assembly) vs SKR Mini E3 V3.0 (journal/BOM).
+1. Bed driven and motor pulley tooth counts. 3:1 vs 84:16 vs 40:16.
+2. Z mechanism. Linear stepper 2 mm vs TR8x8 8 mm.
+3. Toolhead. SV06 extruder in the assembly vs BIQU H2 V2S in the BOM.
+4. Controller. Fly E3 Pro V3 in the assembly vs SKR Mini E3 V3.0 in the BOM.
 5. Axis letters for bed and tool.
 
-## 13. Verified vs not
+## 13. What is verified and what is not
 
-- **VERIFIED (from files):** main assembly contains a 220 mm bed, slip ring,
-  `C Axis 405mm GT2 Belt`, 40T + 16T pulleys, X/B differential mounts, TR8x8
-  Z leadscrew, Fly E3 Pro V3, S-350-24 PSU, and an SV06-family extruder.
-- **DOCUMENTED (journal, not hardware-validated):** 80 steps/mm X/Y, 8.89
-  steps/deg θ, 3:1 bed reduction, ±180° tool limit, 250 mm cube volume.
-- **THEORETICAL (pipeline):** deformation-based inverse mapping, `A = atan2`,
-  surface-normal tool tilt, feed planning.
-- **NOT TESTED:** everything physical — no build exists yet.
+- Verified from files: the main assembly has a 220 mm bed, a slip ring, a C
+  Axis 405mm GT2 belt, 40T and 16T pulleys, X/B differential mounts, a TR8x8
+  Z leadscrew, a Fly E3 Pro V3, an S-350-24 PSU, and an SV06 family extruder.
+- From the journal, not hardware checked: 80 steps/mm X/Y, 8.89 steps per
+  degree for the tool, 3:1 bed reduction, 180 degree tool limit, 250 mm cube
+  volume.
+- Theoretical, from the pipeline: the deformation based inverse map, A =
+  atan2, surface normal tool tilt, and feed planning.
+- Not tested: all of the physical stuff. There is no build yet.

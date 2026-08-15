@@ -16,11 +16,11 @@ dist/
 *.log
 ~$*
 
-# Oversized CAD exports — GitHub hard limit is 100 MB per file.
+# Oversized CAD exports. GitHub's hard limit is 100 MB per file.
 # Attach these to a GitHub Release or Git LFS instead.
 cad/stl/Core R Theta Assembly Copy 1 Copy 1.stl
 # NOTE: Mk2 V9.stl (53 MB) and wheel-assembly ... v8_1.stl (46 MB) are still
-# tracked; they exceed GitHub's 50 MB *warning* but not the 100 MB limit.
+# tracked. They pass the 100 MB limit but trip the 50 MB warning.
 
 # OS / editors
 .DS_Store
