@@ -51,6 +51,7 @@ gerbers/2oz/        ← Same 7 files for 2oz variant
 | `kicad-project/1oz/` | Same 7 files for the 1oz variant |
 | `preview/kicad-render.html` | Live KiCad-rendered preview (PCB + schematic, both variants) |
 | `jlcpcb/Core-RTheta-Heated-Bed-220mm-JLCPCB-2oz.zip` | **JLCPCB Gerber set** (8 files + README) — 2oz variant, ready to upload |
+| `jlcpcb/Core-RTheta-Heated-Bed-220mm-JLCPCB-ASSEMBLY-2oz.zip` | **JLCPCB assembly package** (gerbers + solder paste + drill + BOM + CPL + README) — generated from the KiCad project with kicad-cli 10.0.5 |
 | `jlcpcb/Core-RTheta-Heated-Bed-220mm-JLCPCB-1oz.zip` | Same for the 1oz variant |
 | `Core-RTheta-Heated-Bed-220mm.epro` | **EasyEDA Pro project v3.0.0** — open directly in EasyEDA Pro (spiral, full-ring hatch, TH± traces → edge solder zones, H1–H4, fuse/connector schematic) |
 | `versions/1.0.0, 2.0.0, 3.0.0/…epro` | **EasyEDA Pro version-history archive** — three standalone `.epro` snapshots |
