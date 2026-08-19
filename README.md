@@ -13,7 +13,7 @@ machine yet, and nothing has been built, printed, or tested on hardware.
 
 | Area | Status |
 |---|---|
-| Mechanical design (CAD) | In progress. Organized, not fully documented. |
+| Mechanical design (CAD) | Current export in cad/. No STEP source yet. |
 | Heated bed PCB | Designed and passed ERC/DRC in KiCad. Not manufactured. |
 | Firmware | Draft Klipper config and macros written. Not tested. |
 | Bill of materials | Canonical bom/bom.csv exists. Ordered/received/actual still to come. |
@@ -23,9 +23,9 @@ machine yet, and nothing has been built, printed, or tested on hardware.
 
 ## What is in here
 
-- `cad/` has the STEP and STL files. `step/` and `stl/` are the latest
-  versions, `_archive/` has older copies, and `_unfiled/` is parts I still
-  need to sort out.
+- `cad/` is the current model as 70 STL files in `stl/`, exported Aug 15,
+  2026. It replaced the older scattered STEP and STL drafts. See
+  `cad/README.md` for the part list.
 - `electronics/heated-bed-pcb/` is the 220 mm round heated bed PCB. It exists
   as an EasyEDA Pro project and a KiCad project, with gerbers and JLCPCB
   exports.
