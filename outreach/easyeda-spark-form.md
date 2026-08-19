@@ -57,3 +57,18 @@ No physical assembly yet, this is a design stage project. I will fill this secti
 
 # Finished product display
 No physical machine yet, the build has not started. I will add real photos here as soon as it is assembled. For now the design is fully modeled: CAD is in the repo, the BOM is finalized, and the heated bed PCB is ready to manufacture.
+
+# Reproduction cost
+Total: US$405.73
+
+| Category | Item | Cost | Details |
+|---|---|---|---|
+| PCB | PCB1 | $20.00 | 220 mm round heated bed, 2-layer FR-4 TG150, matte black, JLCPCB prototype 5 pcs. Estimate. |
+| Component | Component1 | $350.73 | Full build from bom/bom.csv, 29 items. Planned prices. |
+| 3D Shell | 3D Shell1 | $35.00 | Filament for printed parts, about 2.5 kg PETG. Estimate. |
+| SMT | SMT1 | $0.00 | Hand soldered, no assembly service. |
+| Panel | Panel1 | $0.00 | No separate panels, case is 3D printed. |
+| CNC | CNC1 | $0.00 | No custom CNC parts, off-the-shelf extrusion. |
+| FA | FA1 | $0.00 | Self assembled. |
+
+Note: the planned BOM sums to $350.73, over the US$300 target. Some rows are $0 or free with purchase, so the landed cost is uncertain. PCB and filament costs are estimates.
