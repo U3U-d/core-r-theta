@@ -43,7 +43,7 @@ TH_SIZE = 1.5
 HATCH_TW = 0.5
 HATCH_GRID = 2.5
 HATCH_INNER_R = 0.0          # balancing hatch fills to the board centre
-HATCH_OUTER_R = 108.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
+HATCH_OUTER_R = 109.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
 HATCH_HOLE_CLEAR = 4.5       # copper clearance around the 4 M3 mounting holes
 CONN_PAD_R = 3.0
 

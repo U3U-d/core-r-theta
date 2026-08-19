@@ -62,7 +62,7 @@ Archimedean spiral: r(θ) = a·θ where a = pitch/(2π)
 |------------------|-----------------|
 | Trace width      | 0.5 mm          |
 | Grid pitch       | 2.5 mm          |
-| Coverage         | Full plate r=0–108mm, TH corridor + zone/hole cutouts |
+| Coverage         | Full plate r=0–109mm (1mm from edge), TH corridor + zone/hole cutouts |
 | Pattern          | Cross-hatch (orthogonal grid) |
 | Electrical       | Floating (isolated copper) |
 

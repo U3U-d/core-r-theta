@@ -2900,7 +2900,7 @@ H_MASK_OVR = 0.5            # solder-mask opening overhang beyond the copper zon
 
 HATCH_TW = 0.5; HATCH_GRID = 2.5
 HATCH_INNER_R = 0.0          # balancing hatch now fills to the board centre
-HATCH_OUTER_R = 108.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
+HATCH_OUTER_R = 109.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
 HATCH_BOTTOM_CUT = (0.0, 100.0, 13.0)   # clear TH+/- edge zones + fan-out traces on F.Cu
 HATCH_HOLE_CLEAR = 4.5       # copper clearance around the 4 M3 mounting holes
 

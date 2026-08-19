@@ -49,7 +49,7 @@
   },    "top_copper_hatch": {
     "trace_width_mm": 0.5,
     "grid_pitch_mm": 2.5,
-    "coverage": "full plate r=0mm to r=108mm with TH trace corridor and zone/mounting-hole cutouts",
+    "coverage": "full plate r=0mm to r=109mm (1mm inside the 110mm edge per the 0.5mm edge-clearance rule) with TH trace corridor and zone/mounting-hole cutouts",
     "electrical": "floating (isolated)"
   },
   "thermistor": {
