@@ -56,7 +56,7 @@
     "type": "NTC 100K B=3950",
     "package": "0805",
     "placement": "centre",
-    "lcsc_candidates": ["C917692", "C143396", "C145178"]
+    "lcsc_candidates": ["KNTC0805/100KF3950 (0805, search name)", "C2892545 (0603 alt, in stock)"]
   },
   "mounting": {
     "hole_count": 4,

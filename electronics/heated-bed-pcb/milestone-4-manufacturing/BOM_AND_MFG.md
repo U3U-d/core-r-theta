@@ -20,8 +20,13 @@
 
 | Ref  | Description                  | Package | LCSC Part #  | Qty |
 |------|------------------------------|---------|--------------|-----|
-| TH1  | NTC 100K B=3950 ±1%          | 0805    | C917692      | 1   |
-| TH1  | (alt) Glass bead NTC         | TH      | C145178      | 1   |
+| TH1  | NTC 100K B=3950 ±1%          | 0805    | KNTC0805/100KF3950 (search name on LCSC) | 1 |
+| TH1  | (alt) 0603, fits 0805 pads, verified in stock | 0603 | C2892545 | 1 |
+
+> Fix (Aug 18 2026): the original LCSC number **C917692 was wrong** — it matches an
+> isolated DC-DC power module, not a thermistor. Use the KUU part name above.
+> Previous alt candidates C143396/C145178 are through-hole glass-bead types and do
+> not fit the 0805 SMD pads.
 | LED1 | Red LED (optional)           | 0805    | C2286        | 1   |
 | R1   | 2.2kΩ 0805 (optional)       | 0805    | C17540       | 1   |
 | J1   | JST-XH 2-pin header          | TH      | C157990      | 1   |

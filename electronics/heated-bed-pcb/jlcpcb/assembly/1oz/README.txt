@@ -26,8 +26,11 @@ HOW TO ORDER
 1. Go to jlcpcb.com -> Order now.
 2. Upload the gerber/drill files (or this whole zip) for PCB fabrication.
 3. Enable SMT Assembly, upload BOM.csv and CPL.csv when asked.
-4. Confirm the part list. The only part is TH1 (LCSC C917692, NTC 100K B=3950,
-   0805 package). All other items in the raw pos.csv (R1) are copper artwork,
+4. Confirm the part list. The only part is TH1 (NTC 100K B=3950, 0805).
+   Search LCSC for KNTC0805/100KF3950 (KUU) and pick it. NOTE: the old LCSC
+   number C917692 was wrong (it is an isolated power module). Verified
+   in-stock fallback: C2892545 (KNTC0603/100KF3950, 0603 package, fits the
+   0805 pads). All other items in the raw pos.csv (R1) are copper artwork,
    not components, and must NOT be added to the assembly.
 5. Run the DFM check and verify TH1 lands at the board centre (110, 110)
    relative to the board origin at the bottom-left of the 220 mm outline.
