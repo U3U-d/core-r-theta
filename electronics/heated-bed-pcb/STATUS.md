@@ -80,7 +80,7 @@ These require **manual work in EasyEDA Pro**:
 1. **Create project in EasyEDA Pro** — File → New Project → `Core-RTheta-Heated-Bed-220mm`
 2. **Import SVGs** — 4 SVG files per variant into their respective layers
 3. **Convert spiral to native EasyEDA track** — Right-click spiral SVG → "Convert to Track"
-4. **Place thermistor footprint** — 0805 NTC (LCSC C917692) at centre *(done in the KiCad project; repeat in EasyEDA)*
+4. **Place thermistor footprint** — 0805 NTC (LCSC C919175, Sunlord SDNT2012X104F3950FTF) at centre *(done in the KiCad project; repeat in EasyEDA)*
 5. **Route thermistor signal traces** — TH+/TH− from centre pads to the edge solder zones *(done in the KiCad project; repeat in EasyEDA)*
 6. **Run DRC** — Verify clearance, continuity, no floating copper
 7. **Export Gerbers** from EasyEDA

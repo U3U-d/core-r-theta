@@ -61,7 +61,7 @@ The heated bed PCB is electrically simple. All "active" components reside on the
 | Part #        | Package | Notes                          |
 |---------------|---------|--------------------------------|
 | C143396       | 0805    | SMD NTC 100K B=3950            |
-| C917692       | 0805    | SMD NTC 100K B=3950 ±1%        |
+| C919175       | 0805    | SMD NTC 100K B=3950 ±1% (Sunlord SDNT2012X104F3950FTF) |
 | C145178       | TH      | Glass bead NTC 100K B=3950     |
 
 > **Recommendation:** Use an 0805 SMD NTC soldered at centre. If centre is a mounting hole, place thermistor as close to centre as possible (r ≤ 5mm). For through-hole glass bead, provide two 1.0mm PTH pads.

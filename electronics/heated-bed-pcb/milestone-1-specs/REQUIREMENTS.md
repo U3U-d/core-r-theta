@@ -71,7 +71,7 @@ $$I_{\text{hot}} = \frac{24}{5.07} = 4.73\ \text{A}$$
 | Type             | NTC 100kΩ (β=3950)       |
 | Package          | 0805 SMD (or TH bead)    |
 | Placement        | Centre (x=0, y=0)        |
-| LCSC Candidates  | C143396, C917692, C145178 |
+| LCSC Candidates  | C919175 (Sunlord SDNT2012X104F3950FTF, in stock), C2892545 (0603 alt, in stock) |
 
 ## 1.6 Copper Balancing
 

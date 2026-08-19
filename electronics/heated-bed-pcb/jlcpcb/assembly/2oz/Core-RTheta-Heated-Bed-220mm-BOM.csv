@@ -1,2 +1,2 @@
-Designator,Footprint,LCSC Part #,Quantity,Value
-TH1,0805,KNTC0805/100KF3950,1,NTC 100K B=3950 ±1% (search this part name on LCSC; 0603 alt = C2892545)
+Designator,Comment,Footprint,LCSC Part #,Quantity
+TH1,NTC 100K B=3950,0805,C919175,1
