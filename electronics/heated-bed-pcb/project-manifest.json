@@ -46,11 +46,10 @@
       "fill_factor_pct": 62.5,
       "current_density_a_per_mm2": 88.8
     }
-  },
-  "top_copper_hatch": {
+  },    "top_copper_hatch": {
     "trace_width_mm": 0.5,
     "grid_pitch_mm": 2.5,
-    "coverage": "annulus r=10mm to r=90mm",
+    "coverage": "full plate r=0mm to r=108mm with TH trace corridor and zone/mounting-hole cutouts",
     "electrical": "floating (isolated)"
   },
   "thermistor": {

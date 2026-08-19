@@ -2899,6 +2899,10 @@ H_MASK_OVR = 0.5            # solder-mask opening overhang beyond the copper zon
 
 
 HATCH_TW = 0.5; HATCH_GRID = 2.5
+HATCH_INNER_R = 0.0          # balancing hatch now fills to the board centre
+HATCH_OUTER_R = 108.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
+HATCH_BOTTOM_CUT = (0.0, 100.0, 13.0)   # clear TH+/- edge zones + fan-out traces on F.Cu
+HATCH_HOLE_CLEAR = 4.5       # copper clearance around the 4 M3 mounting holes
 
 
 
@@ -2970,7 +2974,7 @@ TH_FAN_Y = 92.0             # y where the traces fan out (beyond the hatch ring 
 TH_ZONE_X = 8.0             # edge solder-zone centre x offset
 TH_ZONE_Y = 100.0           # edge solder-zone centre y
 CORRIDOR_HW = TH_GAP + TH_SIZE / 2 + TH_TRACE_W / 2 + 0.6   # hatch cut half-width (cosmetic)
-CORRIDOR_Y0 = 0.0
+CORRIDOR_Y0 = -6.0  # negative: clears the centre thermistor pads (hatch now fills r<10)
 CORRIDOR_Y1 = TH_FAN_Y
 TH_LABEL_X = 14.0          # TH+/TH- silk label x offset (clear of title text at y=106)
 
@@ -4374,6 +4378,40 @@ def _clip_corridor(x1, y1, x2, y2):
         return out
     return [(x1, y1, x2, y2)]
 
+def _clip_circles(segs):
+    """Remove axis-aligned hatch segments that pass through clearance circles
+    (the TH+/- edge-zone area and the 4 M3 mounting holes)."""
+    cuts = [HATCH_BOTTOM_CUT]
+    bcd = MOUNT_BCD / 2.0
+    for i in range(4):
+        ang = math.radians(i * 90 + 45)
+        cuts.append((bcd * math.cos(ang), -bcd * math.sin(ang), HATCH_HOLE_CLEAR))
+    out = []
+    for (x1, y1, x2, y2) in segs:
+        cur = [(x1, y1, x2, y2)]
+        for (ccx, ccy, cr) in cuts:
+            nxt = []
+            for (a1, b1, a2, b2) in cur:
+                if a1 == a2:  # vertical segment
+                    if abs(a1 - ccx) >= cr:
+                        nxt.append((a1, b1, a1, b2)); continue
+                    dy = math.sqrt(cr * cr - (a1 - ccx) ** 2); lo, hi = ccy - dy, ccy + dy
+                    if b2 <= lo or b1 >= hi:
+                        nxt.append((a1, b1, a1, b2)); continue
+                    if b1 < lo: nxt.append((a1, b1, a1, lo))
+                    if b2 > hi: nxt.append((a1, hi, a1, b2))
+                else:  # horizontal segment
+                    if abs(b1 - ccy) >= cr:
+                        nxt.append((a1, b1, a2, b1)); continue
+                    dx = math.sqrt(cr * cr - (b1 - ccy) ** 2); lo, hi = ccx - dx, ccx + dx
+                    if a2 <= lo or a1 >= hi:
+                        nxt.append((a1, b1, a2, b1)); continue
+                    if a1 < lo: nxt.append((a1, b1, lo, b1))
+                    if a2 > hi: nxt.append((hi, b1, a2, b1))
+            cur = nxt
+        out.extend(cur)
+    return out
+
 def hatch_segs():
 
 
@@ -4554,7 +4592,7 @@ def hatch_segs():
 
 
 
-    for y in [CY - OUTER_R + i * HATCH_GRID for i in range(int(2 * OUTER_R / HATCH_GRID) + 1)]:
+    for y in [CY - OUTER_R + i * HATCH_GRID for i in range(int(2 * HATCH_OUTER_R / HATCH_GRID) + 1)]:
 
 
 
@@ -4674,7 +4712,7 @@ def hatch_segs():
 
 
 
-        r2o = OUTER_R**2 - dy**2
+        r2o = HATCH_OUTER_R**2 - dy**2
 
 
 
@@ -4914,7 +4952,7 @@ def hatch_segs():
 
 
 
-        r2i = INNER_R**2 - dy**2
+        r2i = HATCH_INNER_R**2 - dy**2
 
 
 
@@ -5334,7 +5372,7 @@ def hatch_segs():
 
 
 
-    for x in [CX - OUTER_R + i * HATCH_GRID for i in range(int(2 * OUTER_R / HATCH_GRID) + 1)]:
+    for x in [CX - OUTER_R + i * HATCH_GRID for i in range(int(2 * HATCH_OUTER_R / HATCH_GRID) + 1)]:
 
 
 
@@ -5454,7 +5492,7 @@ def hatch_segs():
 
 
 
-        r2o = OUTER_R**2 - dx**2
+        r2o = HATCH_OUTER_R**2 - dx**2
 
 
 
@@ -5694,7 +5732,7 @@ def hatch_segs():
 
 
 
-        r2i = INNER_R**2 - dx**2
+        r2i = HATCH_INNER_R**2 - dx**2
 
 
 
@@ -6114,7 +6152,7 @@ def hatch_segs():
 
 
 
-    return [p for s in segs for p in _clip_corridor(*s)]
+    return _clip_circles([p for s in segs for p in _clip_corridor(*s)])
 
 
 

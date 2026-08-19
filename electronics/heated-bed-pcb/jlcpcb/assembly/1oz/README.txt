@@ -3,7 +3,7 @@ Core-RTheta Heated Bed 220mm - JLCPCB Assembly Package (2oz variant)
 
 This folder is the complete file set for a JLCPCB order with SMT assembly.
 It was generated from the validated KiCad project (kicad-project/2oz/) with
-kicad-cli 10.0.5 on Aug 15, 2026.
+kicad-cli 10.0.5 on Aug 18, 2026 (hatch now covers the full plate).
 
 FILES
 -----

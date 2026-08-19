@@ -42,6 +42,9 @@ TH_GAP = 0.4           # thermistor pad half-gap
 TH_SIZE = 1.5
 HATCH_TW = 0.5
 HATCH_GRID = 2.5
+HATCH_INNER_R = 0.0          # balancing hatch fills to the board centre
+HATCH_OUTER_R = 108.0        # ... and to 2.0 mm inside the 110 mm board edge (0.5 mm edge-clearance rule + rect half-width)        # ... and to 0.5 mm from the 110 mm board edge
+HATCH_HOLE_CLEAR = 4.5       # copper clearance around the 4 M3 mounting holes
 CONN_PAD_R = 3.0
 
 # TH trace routing (matches the KiCad-validated board)
@@ -145,33 +148,83 @@ def _corridor_split(x1, x2, y):
     Returns a list of (x1,x2) sub-segments that avoid the corridor rect:
     the traces run down the middle (|x| < 5mm) from the centre to y=TH_FAN_Y."""
     CORR_W = 5.0
-    if y > TH_FAN_Y or y < 0:
+    if y > CY + TH_FAN_Y or y < CY - 6.0:
         return [(x1, x2)]
-    if x2 <= -CORR_W or x1 >= CORR_W:
+    if x2 <= CX - CORR_W or x1 >= CX + CORR_W:
         return [(x1, x2)]
     out = []
-    if x1 < -CORR_W:
-        out.append((x1, -CORR_W))
-    if x2 > CORR_W:
-        out.append((CORR_W, x2))
+    if x1 < CX - CORR_W:
+        out.append((x1, CX - CORR_W))
+    if x2 > CX + CORR_W:
+        out.append((CX + CORR_W, x2))
     return out
 
+
+def _clip_segs_epro(segs):
+    """Apply the TH-corridor cut to vertical segments and clear circular
+    cutouts (TH+/- zones + 4 M3 holes) on both orientations."""
+    CORR_W = 5.0
+    out = []
+    for (x1, y1, x2, y2) in segs:
+        cur = [(x1, y1, x2, y2)]
+        # corridor rect: |x-CX| < CORR_W, y in [CY-6, CY+TH_FAN_Y]
+        for (a1, b1, a2, b2) in list(cur):
+            cur.remove((a1, b1, a2, b2))
+            if a1 == a2:  # vertical
+                if abs(a1 - CX) < CORR_W and max(b1, b2) > CY - 6.0 and min(b1, b2) < CY + TH_FAN_Y:
+                    if min(b1, b2) < CY - 6.0: cur.append((a1, min(b1, b2), a1, CY - 6.0))
+                    if max(b1, b2) > CY + TH_FAN_Y: cur.append((a1, CY + TH_FAN_Y, a1, max(b1, b2)))
+                else:
+                    cur.append((a1, b1, a1, b2))
+            else:  # horizontal
+                if CY - 6.0 <= b1 <= CY + TH_FAN_Y and max(a1, a2) > CX - CORR_W and min(a1, a2) < CX + CORR_W:
+                    if min(a1, a2) < CX - CORR_W: cur.append((min(a1, a2), b1, CX - CORR_W, b1))
+                    if max(a1, a2) > CX + CORR_W: cur.append((CX + CORR_W, b1, max(a1, a2), b1))
+                else:
+                    cur.append((a1, b1, a2, b1))
+        # circular cutouts
+        cuts = [(CX, CY + TH_ZONE_Y, 13.0)]
+        for i in range(4):
+            ang = math.radians(i * 90 + 45)
+            cuts.append((CX + (MOUNT_BCD / 2) * math.cos(ang), CY - (MOUNT_BCD / 2) * math.sin(ang), HATCH_HOLE_CLEAR))
+        for (ccx, ccy, cr) in cuts:
+            nxt = []
+            for (a1, b1, a2, b2) in cur:
+                if a1 == a2:
+                    if abs(a1 - ccx) >= cr:
+                        nxt.append((a1, b1, a1, b2)); continue
+                    dy = math.sqrt(cr * cr - (a1 - ccx) ** 2); lo, hi = ccy - dy, ccy + dy
+                    if b2 <= lo or b1 >= hi:
+                        nxt.append((a1, b1, a1, b2)); continue
+                    if b1 < lo: nxt.append((a1, b1, a1, lo))
+                    if b2 > hi: nxt.append((a1, hi, a1, b2))
+                else:
+                    if abs(b1 - ccy) >= cr:
+                        nxt.append((a1, b1, a2, b1)); continue
+                    dx = math.sqrt(cr * cr - (b1 - ccy) ** 2); lo, hi = ccx - dx, ccx + dx
+                    if a2 <= lo or a1 >= hi:
+                        nxt.append((a1, b1, a2, b1)); continue
+                    if a1 < lo: nxt.append((a1, b1, lo, b1))
+                    if a2 > hi: nxt.append((hi, b1, a2, b1))
+            cur = nxt
+        out.extend(cur)
+    return out
 
 def hatch_segments(revision):
     """Full-ring cross-hatch on F.Cu as (x1,y1,x2,y2) mm segments.
     v1: only the central ±10mm band (original bug — kept for history).
     v2/v3: full r=10..90mm ring; v3 splits around the TH corridor."""
     segs = []
-    for y in [CY - OUTER_R + i * HATCH_GRID for i in range(int(2 * OUTER_R / HATCH_GRID) + 1)]:
+    for y in [CY - OUTER_R + i * HATCH_GRID for i in range(int(2 * HATCH_OUTER_R / HATCH_GRID) + 1)]:
         dy = y - CY
-        r2o = OUTER_R**2 - dy**2
+        r2o = HATCH_OUTER_R**2 - dy**2
         if r2o <= 0:
             continue
         xr = math.sqrt(r2o)
-        r2i = INNER_R**2 - dy**2
+        r2i = HATCH_INNER_R**2 - dy**2
         if revision == 1:
             # original behaviour: full-width line only in the central band
-            if abs(dy) <= INNER_R:
+            if abs(dy) <= 10.0:
                 segs.append((CX - xr, y, CX + xr, y))
             continue
         if r2i > 0:
@@ -184,15 +237,15 @@ def hatch_segments(revision):
             for (a, b) in _corridor_split(CX - xr, CX + xr, y):
                 segs.append((a, y, b, y))
 
-    for x in [CX - OUTER_R + i * HATCH_GRID for i in range(int(2 * OUTER_R / HATCH_GRID) + 1)]:
+    for x in [CX - OUTER_R + i * HATCH_GRID for i in range(int(2 * HATCH_OUTER_R / HATCH_GRID) + 1)]:
         dx = x - CX
-        r2o = OUTER_R**2 - dx**2
+        r2o = HATCH_OUTER_R**2 - dx**2
         if r2o <= 0:
             continue
         yr = math.sqrt(r2o)
-        r2i = INNER_R**2 - dx**2
+        r2i = HATCH_INNER_R**2 - dx**2
         if revision == 1:
-            if abs(dx) <= INNER_R:
+            if abs(dx) <= 10.0:
                 segs.append((x, CY - yr, x, CY + yr))
             continue
         if r2i > 0:
@@ -201,7 +254,7 @@ def hatch_segments(revision):
             segs.append((x, CY + yi, x, CY + yr))
         else:
             segs.append((x, CY - yr, x, CY + yr))
-    return segs
+    return _clip_segs_epro(segs)
 
 
 # ── Build the PCB document ─────────────────────────────────────────
