@@ -2963,9 +2963,11 @@ HATCH_HOLE_CLEAR = 4.5       # copper clearance around the 4 M3 mounting holes
 
 
 CX = 0.0; CY = 0.0
-# Sheet centering: board assembled at the A3 landscape (420x297) centre; schematic shifted to the A4 centre
-BOARD_OX = 210.0            # A3 sheet centre x
-BOARD_OY = 148.5            # A3 sheet centre y
+# Board centred so the gerber outline spans exactly (0,0)-(220,220) (KiCad Y is
+# down, gerber Y is up, so OY must be negative) - JLCPCB then needs no origin
+# re-basing and the CPL (110,110) is correct under every coordinate convention.
+BOARD_OX = 110.0            # gerber outline centre x (0..220)
+BOARD_OY = -110.0           # KiCad centre y; gerber centre y = +110 (0..220)
 SCH_X = -3.81               # schematic content shift x (-3 x 1.27mm, keeps the 1.27 grid)
 SCH_Y = 29.21               # schematic content shift y (23 x 1.27mm)
 # TH trace routing: 0805 NTC at centre -> edge solder zones on F.Cu (no-net copper)

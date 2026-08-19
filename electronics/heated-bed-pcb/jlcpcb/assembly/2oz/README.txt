@@ -45,8 +45,10 @@ so a stencil can be cut if you do order assembly.
 
 COORDINATES
 -----------
-CPL coordinates are in mm, relative to the bottom-left corner of the 220 mm
-board outline. TH1 sits at the board centre (110, 110), rotation 0, top layer.
+The board outline spans exactly (0,0) to (220,220) in the gerbers, so the
+CPL coordinates are correct whether JLCPCB uses the gerber-native origin or
+the bottom-left of the outline: either way, TH1 sits at the board centre
+(110, 110), rotation 0, top layer.
 
 EasyEDA note: the EasyEDA Pro project (Core-RTheta-Heated-Bed-220mm.epro)
 is script generated. Open it in EasyEDA Pro and run DRC before using it as

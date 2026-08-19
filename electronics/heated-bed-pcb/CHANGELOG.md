@@ -5,6 +5,21 @@ standalone `.epro` in `versions/<version>/` (openable directly in EasyEDA Pro).
 
 ---
 
+## [3.1.0] — 2026-08-18
+
+### Changed
+- **Board moved to the origin** — the board is now placed so the gerber outline
+  spans exactly (0,0) to (220,220) mm (KiCad BOARD_OX=110, BOARD_OY=-110; the
+  negative OY compensates for KiCad's Y-down vs gerber Y-up). The CPL
+  coordinates (110, 110) therefore match the gerber-native origin as well as
+  the outline-relative convention, so JLCPCB no longer reports the part as
+  offset from the PCB.
+- **Thermistor part corrected** — assembly BOM now carries LCSC C919175
+  (Sunlord SDNT2012X104F3950FTF, 0805, 100K, B=3950, in stock) in the standard
+  JLCPCB BOM template (pure ASCII, no encoding issues).
+
+---
+
 ## [3.0.0] — 2026-08-09
 
 ### Added
